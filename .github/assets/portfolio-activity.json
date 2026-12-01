@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-30T11:39:36.033Z",
+  "generatedAt": "2026-12-01T02:11:40.933Z",
   "refreshIntervalHours": 2,
   "visibility": "public-only",
   "repositories": {
@@ -11,16 +11,11 @@
   "contributions": {
     "total": 396,
     "activeDays": 24,
-    "currentMonth": 6,
+    "currentMonth": 0,
     "last30Days": 6,
     "previous30Days": 124,
     "trendPercent": -95,
     "months": [
-      {
-        "key": "2025-12",
-        "label": "Dec",
-        "count": 0
-      },
       {
         "key": "2026-01",
         "label": "Jan",
@@ -75,6 +70,11 @@
         "key": "2026-11",
         "label": "Nov",
         "count": 6
+      },
+      {
+        "key": "2026-12",
+        "label": "Dec",
+        "count": 0
       }
     ]
   },
