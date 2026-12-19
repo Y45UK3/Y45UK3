@@ -11,7 +11,6 @@ I'm also studying for a Diploma in Network Engineering at NIBM.
 | Project | What it does | Built with |
 | :-- | :-- | :-- |
 | **Invoice Platform** | Creates and manages invoices for InGame Esports | Next.js, TypeScript, PostgreSQL |
-| **PROJECT PACKET** | A game that teaches network troubleshooting by having you fix broken networks | Godot, GDScript |
 | **YASUKE** | A Windows desktop assistant for my calendar, reminders and daily planning | Python, PowerShell |
 | **FlowTrack** | Tracks personal spending, bills and budgets | JavaScript, Firebase |
 

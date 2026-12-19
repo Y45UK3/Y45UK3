@@ -19,6 +19,8 @@
 - The Discord card shows status only (`hideActivity=true`).
 - `.github/assets/portfolio-activity.json` is kept. The portfolio site loads it live, so its path and schema must not change.
 
+- PROJECT PACKET is not listed: it is paused and will be rethought from scratch.
+
 **Dependencies**
 - The Discord card needs the account to stay in the Lanyard Discord server, and the `lanyard.cnrad.dev` service to be up.
 
