@@ -29,6 +29,6 @@
 ## 2026-12-19: 3D version (branch `profile-3d`)
 
 - Replaced the header, text and table with looping 3D scenes rendered from three.js to animated WebP, about 6.5 MB in total. GitHub does not run scripts in a README.
-- Text content moved into image descriptions. Visitors who ask for reduced motion get still images of the large scenes.
+- Text content moved into image descriptions. Visitors who ask for reduced motion get still images of the top two scenes; GitHub cannot combine that with a link, so linked images always animate.
 - Scene source is in `.github/scenes`.
 - Discord status report: the card did change, with a delay. The card service caches for 60 seconds and an open tab does not reload images.
