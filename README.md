@@ -1,98 +1,23 @@
-<div align="center">
+<img src=".github/assets/header.svg" width="100%" alt="Thumula &quot;Y45UK3&quot; Kulajitha" />
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:1E2B57,55:1E2B57,100:E30118&height=245&section=header&text=Thumula%20%22Y45UK3%22%20Kulajitha&fontSize=40&fontColor=ffffff&fontAlignY=34&animation=fadeIn&desc=Esports%20%E2%80%A2%20Networking%20%E2%80%A2%20Development&descSize=15&descAlignY=52" width="100%" alt="Y45UK3 | Thumula Kulajitha" />
+I work in esports operations at InGame Esports and Gamer.LK in Sri Lanka, mostly on regional tournaments across South Asia. I joined as a game referee in 2022 and moved into operations in 2025. When something in the job is slow or easy to get wrong, I try to build a tool that fixes it.
 
-<div align="center">
-  <img src="https://raw.githubusercontent.com/Y45UK3/Y45UK3/main/.github/assets/tagline-v4.svg" width="100%" alt="Animated profile tagline" />
-</div>
+I'm also studying for a Diploma in Network Engineering at NIBM.
 
-<p>
-  <img src="https://komarev.com/ghpvc/?username=Y45UK3&style=for-the-badge&color=E30118&label=PROFILE+VIEWS" alt="Profile views" />
-  <a href="https://github.com/Y45UK3?tab=repositories"><img src="https://img.shields.io/badge/PROJECTS-1E2B57?style=for-the-badge&logo=github&logoColor=white" alt="Projects" /></a>
-  <a href="https://github.com/Y45UK3/IGE-INVOICE-GEN-v1.0.0"><img src="https://img.shields.io/badge/IGE%20INVOICE%20PLATFORM-E30118?style=for-the-badge&logo=githubactions&logoColor=white" alt="IGE Invoice Platform" /></a>
-</p>
+[Portfolio](https://y45uk3.github.io) &nbsp;&nbsp; [LinkedIn](https://www.linkedin.com/in/thumula-kulajitha-b332921a1/) &nbsp;&nbsp; [Discord](https://discord.com/users/515551543941005313)
 
-</div>
+## What I'm building
 
----
+| Project | What it does | Built with |
+| :-- | :-- | :-- |
+| **Invoice Platform** | Creates and manages invoices for InGame Esports | Next.js, TypeScript, PostgreSQL |
+| **YASUKE** | A Windows desktop assistant for my calendar, reminders and daily planning | Python, PowerShell |
+| **FlowTrack** | Tracks personal spending, bills and budgets | JavaScript, Firebase |
 
-<div align="center">
+The code for these is private. The [portfolio](https://y45uk3.github.io/#projects) covers each one in more detail.
 
-<img src="https://raw.githubusercontent.com/Y45UK3/Y45UK3/main/.github/assets/tech-panel-v4.svg" width="100%" alt="Y45UK3 system profile" />
+## Find me on Discord
 
-</div>
+<a href="https://discord.com/users/515551543941005313"><img src="https://lanyard.cnrad.dev/api/515551543941005313?bg=16224A&borderRadius=12px&hideActivity=true&hideBadges=true&showDisplayName=true" width="410" alt="Y45UK3 on Discord, with current status" /></a>
 
-## About
-
-<div align="center">
-
-<img src="https://raw.githubusercontent.com/Y45UK3/Y45UK3/main/.github/assets/about-card-v4.svg" width="100%" alt="About Thumula Y45UK3 Kulajitha" />
-
-</div>
-
-Focused on practical systems, automation, infrastructure, and production workflows.
-
----
-
-## Current Focus
-
-<div align="center">
-
-<img src="https://raw.githubusercontent.com/Y45UK3/Y45UK3/main/.github/assets/current-focus-v4.svg" width="100%" alt="Current development focus" />
-
-</div>
-
----
-
-<div align="center">
-
-## GitHub Activity
-
-<img src="https://raw.githubusercontent.com/Y45UK3/Y45UK3/main/.github/assets/contributions.svg" width="100%" alt="Monthly GitHub contributions" />
-
-<br/>
-
-<table>
-<tr>
-<td align="center" width="50%">
-  <img src="https://raw.githubusercontent.com/Y45UK3/Y45UK3/main/.github/assets/languages.svg" width="100%" alt="Top languages" />
-</td>
-<td align="center" width="50%">
-  <img src="https://raw.githubusercontent.com/Y45UK3/Y45UK3/main/.github/assets/stats.svg" width="100%" alt="GitHub stats" />
-</td>
-</tr>
-</table>
-
-</div>
-
----
-
-## Discord
-
-<div align="center">
-
-<a href="https://discord.com/users/515551543941005313">
-  <img src="https://raw.githubusercontent.com/Y45UK3/Y45UK3/main/.github/assets/discord-card-v4.svg" width="100%" alt="Y45UK3 on Discord" />
-</a>
-
-</div>
-
----
-
-## Tools & Technologies
-
-<div align="center">
-
-<img src="https://skillicons.dev/icons?i=js,ts,html,css,nodejs,python,git,github,vscode&theme=dark" alt="Tools and technologies" />
-
-</div>
-
----
-
-<div align="center">
-
-<sub>Operations mindset. Builder mentality.</sub>
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:E30118,45:1E2B57,100:1E2B57&height=95&section=footer" width="100%" alt="" />
-
-</div>
+The dot is my live status: green is online, yellow is away, red is do not disturb and grey is offline.
