@@ -25,3 +25,10 @@
 - The Discord card needs the account to stay in the Lanyard Discord server, and the `lanyard.cnrad.dev` service to be up.
 
 **Rollback:** revert the merge commit.
+
+## 2026-12-19: 3D version (branch `profile-3d`)
+
+- Replaced the header, text and table with looping 3D scenes rendered from three.js to animated WebP, about 6.5 MB in total. GitHub does not run scripts in a README.
+- Text content moved into image descriptions. Visitors who ask for reduced motion get still images of the large scenes.
+- Scene source is in `.github/scenes`.
+- Discord status report: the card did change, with a delay. The card service caches for 60 seconds and an open tab does not reload images.
