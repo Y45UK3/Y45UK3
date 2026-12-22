@@ -10,7 +10,8 @@
 
 <img src=".github/assets/contributions.svg" width="100%" alt="GitHub contributions per month over the last 12 months">
 
-<p>
-  <img src=".github/assets/languages.svg" width="49%" alt="Languages across all my repositories">
-  <a href="https://discord.com/users/515551543941005313"><img src="https://lanyard.cnrad.dev/api/515551543941005313?bg=0D1636&borderRadius=18px&hideActivity=true&hideBadges=true&showDisplayName=true" width="49%" alt="Y45UK3 on Discord. The dot shows live status: green online, yellow away, red do not disturb, grey offline"></a>
+<img src=".github/assets/languages.svg" width="100%" alt="Languages across all my repositories">
+
+<p align="center">
+  <a href="https://discord.com/users/515551543941005313"><img src="https://lanyard.cnrad.dev/api/515551543941005313?bg=0D1636&borderRadius=18px&hideActivity=true&hideBadges=true&showDisplayName=true" width="480" alt="Y45UK3 on Discord. The dot shows live status: green online, yellow away, red do not disturb, grey offline"></a>
 </p>
