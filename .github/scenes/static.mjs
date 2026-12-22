@@ -5,7 +5,7 @@ import { tile, C, esc, logoTile, projectTiles } from "../scripts/svg-kit.mjs";
 const out = f => ".github/assets/" + f;
 
 function link(file, name, sub, icon) {
-  fs.writeFileSync(out(file), tile({ w: 264, h: 72, label: `${name}: ${sub}`,
+  fs.writeFileSync(out(file), tile({ w: 261, h: 72, label: `${name}: ${sub}`,
     body: `${icon(18, 18)}<text class="d7" x="68" y="35" font-size="18" fill="${C.ink}">${esc(name)}</text><text class="b" x="68" y="54" font-size="13" fill="${C.muted}">${esc(sub)}</text>` }));
 }
 const square = (fill, inner) => (x, y) => `<rect x="${x}" y="${y}" width="36" height="36" rx="9" fill="${fill}"/>${inner(x, y)}`;
@@ -25,5 +25,6 @@ ${logoTile("PUBG", 20, 40, 30)}<text class="b5" x="58" y="60" font-size="15" fil
 
 const sq = 10; let cells = "";
 for (let c = 0; c < 808 / sq; c++) for (let r = 0; r < 2; r++) if ((c + r) % 2 === 0) cells += `<rect x="${c * sq}" y="${r * sq}" width="${sq}" height="${sq}"/>`;
-fs.writeFileSync(out("flag.svg"), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 808 20" width="808" height="20" role="img" aria-label="Chequered flag"><clipPath id="r"><rect width="808" height="20" rx="6"/></clipPath><g clip-path="url(#r)"><rect width="808" height="20" fill="#DCE4FF"/><g fill="${C.tile}">${cells}</g></g></svg>\n`);
+fs.writeFileSync(out("flag.svg"), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 0 816 20" width="808" height="20" role="img" aria-label="Chequered flag"><clipPath id="r"><rect width="808" height="20" rx="6"/></clipPath><g clip-path="url(#r)"><rect width="808" height="20" fill="#DCE4FF"/><g fill="${C.tile}">${cells}</g></g></svg>\n`);
 console.log("static SVGs written");
+fs.writeFileSync(out("gap.svg"), `<svg xmlns="http://www.w3.org/2000/svg" width="4" height="1" viewBox="0 0 4 1"/>\n`);
