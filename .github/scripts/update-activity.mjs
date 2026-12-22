@@ -2,7 +2,7 @@
 // Keep the file path and the schema stable: the portfolio reads both.
 import fs from "node:fs";
 import path from "node:path";
-import { contributionsSvg, languagesSvg } from "./svg-kit.mjs";
+import { contributionsSvg, languagesSvg, liveSvg } from "./svg-kit.mjs";
 
 const owner = process.env.GITHUB_REPOSITORY_OWNER || "Y45UK3";
 const token = process.env.PROFILE_TOKEN || process.env.GITHUB_TOKEN;
@@ -195,6 +195,24 @@ if (process.env.PROFILE_TOKEN) {
     for (const [lang, n] of Object.entries(await gh(repo.languages_url))) bytes[lang] = (bytes[lang] || 0) + n;
   }
   if (Object.keys(bytes).length) fs.writeFileSync(path.join(outDir, "languages.svg"), languagesSvg(bytes));
+
+  // Live now panel: version, last commit and 30-day commit count from the private bot repo.
+  try {
+    const bot = "https://api.github.com/repos/" + owner + "/PROJECT-ARMALK-BOT";
+    const since = new Date(Date.now() - 30 * 864e5).toISOString();
+    const [latest] = await gh(bot + "/commits?per_page=1");
+    let commits30 = 0;
+    for (let page = 1; page <= 10; page++) {
+      const batch = await gh(bot + "/commits?per_page=100&page=" + page + "&since=" + since);
+      commits30 += batch.length;
+      if (batch.length < 100) break;
+    }
+    const meta = await gh(bot + "/contents/pyproject.toml");
+    const version = Buffer.from(meta.content, "base64").toString().match(/^version\s*=\s*"([^"]+)"/m)?.[1] || "1.0.0";
+    fs.writeFileSync(path.join(outDir, "live.svg"), liveSvg({ version, lastCommit: latest.commit.committer.date, commits30 }));
+  } catch (error) {
+    console.warn("Live now panel unchanged:", error.message);
+  }
 }
 
 console.log("Portfolio activity refreshed.");

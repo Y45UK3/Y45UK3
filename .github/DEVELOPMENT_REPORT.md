@@ -32,3 +32,11 @@
 - New SVGs: header (lapping car), link buttons, Live now panel (ArmaLK Bot, Zeus Portal), monthly contributions, languages. Fonts are embedded subsets of Chakra Petch and Inter.
 - `update-activity.mjs` now redraws `contributions.svg` every two hours. `languages.svg` is redrawn only when the `PROFILE_TOKEN` secret is set, because without it the workflow sees public repos only. The committed chart was computed from all repos on 2026-12-23.
 - Static SVGs: `node .github/scenes/static.mjs`. Header: `python3 .github/scenes/header.py`.
+
+## 2026-12-23: polish (branch `profile-polish`)
+
+- Link buttons: one row that lines up with the panels, brand logo tiles instead of side bars and dots.
+- Live now: sign-up and attendance pictures fill the cards; a stats strip shows version, last update and 30-day commits from PROJECT-ARMALK-BOT.
+- Languages: brand logos from Simple Icons (`icons.mjs`, CC0).
+- Discord card now sits beside an Off track panel; a chequered strip ends the page.
+- Auto-update of Live now and Languages needs the `PROFILE_TOKEN` secret (read access to all repos). Without it the committed snapshots stay.
