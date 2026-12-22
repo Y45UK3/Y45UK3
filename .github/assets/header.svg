@@ -6,7 +6,7 @@
 .car{offset-path:path("M738 318C690 318 664 284 688 248L772 128C792 98 834 90 864 110L910 140C930 153 952 151 968 135L1026 80C1058 50 1110 62 1120 104L1140 196C1148 236 1128 266 1090 276L974 306C944 314 930 336 898 340L772 342C744 342 726 330 738 318Z");animation:lap 7s linear infinite}
 .trail{stroke-dasharray:.14 .86;animation:tr 7s linear infinite}
 @keyframes lap{to{offset-distance:100%}}
-@keyframes tr{from{stroke-dashoffset:.155}to{stroke-dashoffset:-.91}}
+@keyframes tr{from{stroke-dashoffset:.155}to{stroke-dashoffset:-.845}}
 @media (prefers-reduced-motion:reduce){.car,.trail{animation:none}.car{offset-distance:30%}}
 </style>
 <rect width="1200" height="400" rx="18" fill="url(#bg)"/>

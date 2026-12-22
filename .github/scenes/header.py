@@ -37,7 +37,7 @@ svg=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}
 .car{{offset-path:path("{TRACK}");animation:lap {LAP}s linear infinite}}
 .trail{{stroke-dasharray:.14 .86;animation:tr {LAP}s linear infinite}}
 @keyframes lap{{to{{offset-distance:100%}}}}
-@keyframes tr{{from{{stroke-dashoffset:.155}}to{{stroke-dashoffset:-.91}}}}
+@keyframes tr{{from{{stroke-dashoffset:.155}}to{{stroke-dashoffset:-.845}}}}
 @media (prefers-reduced-motion:reduce){{.car,.trail{{animation:none}}.car{{offset-distance:30%}}}}
 </style>
 <rect width="{W}" height="{H}" rx="18" fill="url(#bg)"/>
