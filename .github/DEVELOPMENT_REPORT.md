@@ -50,3 +50,10 @@
 - Asset files renamed (hero, link-*, project-*, activity, stack, offtrack, flag) so GitHub's image cache can't serve old versions.
 - `update-activity.mjs` and the workflow write the new names. Languages and project tiles still refresh only when the PROFILE_TOKEN secret is set.
 - Checked: local render at 808px and 358px (Playwright); command and test counts checked against the bot repo via the API.
+
+## 2026-12-23 — v4: alignment and declutter
+
+- Every row is now exactly 808px: hero 808, links 3 x 269, tiles 2 x 404. Each SVG carries a 4px transparent side margin, and the README puts all images on one line with no spaces, so the gap between tiles is a steady 8px and rows line up on both edges.
+- The Discord card sits between two 4px `gap.svg` spacers so it lines up with the other tiles. Tile borders were removed to match it.
+- Project tiles: tech chips removed, tile shorter (232px). Activity and languages tiles shortened to 270px.
+- Image URLs carry `?v=4` so GitHub's cache serves the new files.

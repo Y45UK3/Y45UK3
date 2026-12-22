@@ -5,6 +5,7 @@ import { icons } from "./icons.mjs";
 
 export const C = { red: "#E30118", yellow: "#FFC906", green: "#3DDC84", ink: "#FFFFFF", text: "#DCE4FF", muted: "#A9B8E3", line: "#26366A", bar: "#3A4C86", tile: "#0D1636" };
 export const TILE = 396; // two tiles fit side by side on desktop and stack on phones
+export const GUT = 4; // transparent margin left and right, so tiles placed with no space between sit 8px apart
 
 export const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
@@ -15,10 +16,10 @@ const fontCss = `@font-face{font-family:D;font-weight:600;src:url(data:font/woff
 .d{font-family:D,sans-serif;font-weight:600}.d7{font-family:D,sans-serif;font-weight:700}.b{font-family:B,sans-serif}.b5{font-family:B,sans-serif;font-weight:500}`;
 
 export function tile({ w = TILE, h, label, css = "", body }) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${esc(label)}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${-GUT} 0 ${w + 2 * GUT} ${h}" width="${w + 2 * GUT}" height="${h}" role="img" aria-label="${esc(label)}">
 <title>${esc(label)}</title>
 <style>${fontCss}${css}</style>
-<rect x=".5" y=".5" width="${w - 1}" height="${h - 1}" rx="14" fill="${C.tile}" stroke="${C.line}"/>
+<rect width="${w}" height="${h}" rx="14" fill="${C.tile}"/>
 ${body}
 </svg>
 `;
@@ -40,34 +41,33 @@ const fact = (x, y, value, name, color = C.ink) => t(x, y, value, "d7", 24, colo
 
 // One project. Facts are real numbers from the repo; repo stats are refreshed by the workflow.
 export function projectSvg({ name, kind, lines, facts, stack, live = false }) {
-  const h = 300;
+  const h = 232;
   return tile({ h, label: `${name}: ${kind}. ${lines.join(" ")} ${facts.map(f => f[0] + " " + f[1]).join(", ")}.`,
     css: ".p{animation:p 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}@keyframes p{to{transform:scale(2.4);opacity:0}}@media (prefers-reduced-motion:reduce){.p{animation:none;opacity:0}}",
     body: `${label(24, 36, kind)}
 ${live ? `<circle class="p" cx="364" cy="31" r="5" fill="${C.green}"/><circle cx="364" cy="31" r="5" fill="${C.green}"/>` : ""}
 ${t(24, 72, name, "d7", 30, C.ink)}
 ${lines.map((l, i) => t(24, 104 + i * 22, l, "b", 15, C.text)).join("\n")}
-<path d="M24 170.5H372" stroke="${C.line}"/>
-${facts.map((f, i) => fact(24 + i * 122, 206, f[0], f[1], f[2])).join("\n")}
-${chips(24, 252, stack)}` });
+<path d="M24 160.5H372" stroke="${C.line}"/>
+${facts.map((f, i) => fact(24 + i * 120, 202, f[0], f[1], f[2])).join("\n")}` });
 }
 
 // Contributions: one big number, three supporting numbers and a 12-month trend line.
 export function activitySvg(c) {
   const m = c.months, max = Math.max(1, ...m.map(x => x.count)), best = m.reduce((a, b) => (b.count > a.count ? b : a));
-  const x0 = 24, x1 = 372, y0 = 236, y1 = 136, step = (x1 - x0) / (m.length - 1);
+  const x0 = 24, x1 = 372, y0 = 214, y1 = 134, step = (x1 - x0) / (m.length - 1);
   const pts = m.map((v, i) => [x0 + i * step, y0 - (y0 - y1) * v.count / max]);
   const line = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join("");
   const last = pts[pts.length - 1];
-  return tile({ h: 300, label: `${c.total} GitHub contributions in the last 12 months, ${c.activeDays} active days, best month ${best.label} with ${best.count}, ${c.currentMonth} this month.`,
+  return tile({ h: 270, label: `${c.total} GitHub contributions in the last 12 months, ${c.activeDays} active days, best month ${best.label} with ${best.count}, ${c.currentMonth} this month.`,
     body: `${label(24, 36, "GitHub activity, last 12 months")}
 ${t(24, 86, String(c.total), "d7", 48, C.ink)}${t(24, 108, "contributions", "b", 14, C.muted)}
-${fact(168, 70, String(c.activeDays), "active days")}${fact(272, 70, String(best.count), "best, " + best.label)}
+${fact(200, 70, String(c.activeDays), "active days")}${fact(296, 70, String(best.count), "best, " + best.label)}
 <path d="${line}L${x1} ${y0}L${x0} ${y0}Z" fill="${C.red}" fill-opacity=".14"/>
 <path d="${line}" fill="none" stroke="${C.red}" stroke-width="2.5" stroke-linejoin="round"/>
 <circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="4.5" fill="${C.yellow}"/>
 <path d="M${x0} ${y0 + .5}H${x1}" stroke="${C.line}"/>
-${t(x0, 262, m[0].label, "b", 13, C.muted)}${t(x1, 262, m[m.length - 1].label + ": " + c.currentMonth, "b5", 13, C.text, ' text-anchor="end"')}` });
+${t(x0, 240, m[0].label, "b", 13, C.muted)}${t(x1, 240, m[m.length - 1].label + ": " + c.currentMonth, "b5", 13, C.text, ' text-anchor="end"')}` });
 }
 
 // Share of code by language across all repositories, no repository names.
@@ -77,9 +77,9 @@ export function languagesSvg(bytes) {
   const shown = rows.reduce((a, r) => a + r[1], 0), bw = 348;
   let x = 24;
   const strip = rows.map(([k, p]) => { const ww = bw * p / shown, r = `<rect x="${x.toFixed(1)}" y="56" width="${Math.max(ww - 2, 1).toFixed(1)}" height="8" fill="${icons[k]?.hex || C.bar}"/>`; x += ww; return r; }).join("");
-  const list = rows.map(([k, p], i) => { const cx = 24 + (i % 2) * 180, cy = 88 + Math.floor(i / 2) * 64;
+  const list = rows.map(([k, p], i) => { const cx = 24 + (i % 2) * 180, cy = 84 + Math.floor(i / 2) * 58;
     return logoTile(k, cx, cy, 32) + t(cx + 44, cy + 14, k, "b5", 15, C.text) + t(cx + 44, cy + 32, p.toFixed(1) + "%", "d", 14, C.muted); }).join("\n");
-  return tile({ h: 300, label: "Languages across all repositories: " + rows.map(([k, p]) => `${k} ${p.toFixed(0)}%`).join(", "),
+  return tile({ h: 270, label: "Languages across all repositories: " + rows.map(([k, p]) => `${k} ${p.toFixed(0)}%`).join(", "),
     body: `${label(24, 36, "Languages, all repositories")}
 <clipPath id="s"><rect x="24" y="56" width="${bw}" height="8" rx="4"/></clipPath><g clip-path="url(#s)">${strip}</g>
 ${list}` });
