@@ -1,34 +1,41 @@
-// Builds the profile SVGs that only change by hand: link buttons and the live-projects panel.
+// Builds the profile SVGs that only change by hand: link buttons, Off track panel, footer,
+// and the starting copy of the Live now panel (the workflow redraws it when it can read the bot repo).
 // Run from the repo root: node .github/scenes/static.mjs
 import fs from "node:fs";
-import { panel, C, esc } from "../scripts/svg-kit.mjs";
+import { panel, C, esc, liveSvg, logoTile } from "../scripts/svg-kit.mjs";
 const out = f => ".github/assets/" + f;
 
-function button(file, label, sub, color) {
-  fs.writeFileSync(out(file), panel({ w: 380, h: 84, label: `${label}: ${sub}`, css: ".p{animation:p 2.4s ease-in-out infinite}@keyframes p{50%{opacity:.35}}@media (prefers-reduced-motion:reduce){.p{animation:none}}",
-    body: `<rect x="0" y="18" width="5" height="48" rx="2" fill="${color}"/>
-<text class="d7" x="30" y="40" font-size="22" fill="${C.ink}">${esc(label)}</text>
-<text class="b" x="30" y="62" font-size="14" fill="${C.muted}">${esc(sub)}</text>
-<circle class="p" cx="346" cy="42" r="5" fill="${color}"/>` }));
+// Three buttons share one 1200-wide row: outer edges line up with the panels, 12px gaps between.
+function button(file, frame, label, sub, tile) {
+  const x = frame[0] + 22;
+  fs.writeFileSync(out(file), panel({ w: 400, h: 84, frame, label: `${label}: ${sub}`,
+    body: `${tile(x, 22)}
+<text class="d7" x="${x + 56}" y="41" font-size="21" fill="${C.ink}">${esc(label)}</text>
+<text class="b" x="${x + 56}" y="62" font-size="14" fill="${C.muted}">${esc(sub)}</text>` }));
 }
-button("btn-portfolio.svg", "Portfolio", "y45uk3.github.io", C.red);
-button("btn-linkedin.svg", "LinkedIn", "Thumula Kulajitha", "#4B8BFF");
-button("btn-discord.svg", "Discord", "y45uk3", C.yellow);
+const flag = (x, y) => `<rect x="${x}" y="${y}" width="40" height="40" rx="10" fill="${C.red}"/>` +
+  [0, 1, 2, 3].map(r => [0, 1, 2, 3].map(c => (r + c) % 2 ? "" : `<rect x="${x + 8 + c * 6}" y="${y + 8 + r * 6}" width="6" height="6" fill="#fff"/>`).join("")).join("") +
+  `<rect x="${x + 8}" y="${y + 32}" width="2" height="0" fill="#fff"/><path d="M${x + 8} ${y + 8}v26" stroke="#fff" stroke-width="2"/>`;
+const linkedin = (x, y) => `<rect x="${x}" y="${y}" width="40" height="40" rx="10" fill="#0A66C2"/><text class="d7" x="${x + 20}" y="${y + 28}" font-size="21" fill="#fff" text-anchor="middle">in</text>`;
+button("btn-portfolio.svg", [0, 394], "Portfolio", "y45uk3.github.io", flag);
+button("btn-linkedin.svg", [6, 394], "LinkedIn", "Thumula Kulajitha", linkedin);
+button("btn-discord.svg", [6, 400], "Discord", "y45uk3", (x, y) => logoTile("Discord", x, y, 40));
 
-const chip = (x, y, t) => { const w = 18 + t.length * 8.2; return [`<rect x="${x}" y="${y}" width="${w.toFixed(0)}" height="28" rx="14" fill="none" stroke="${C.bar}"/><text class="b5" x="${(x + w / 2).toFixed(1)}" y="${y + 19}" font-size="13" fill="${C.text}" text-anchor="middle">${esc(t)}</text>`, x + w + 8]; };
-function card(x, name, kind, lines, stack) {
-  let cx = x + 32, chips = "";
-  for (const t of stack) { const [s, nx] = chip(cx, 318, t); chips += s; cx = nx; }
-  return `<rect x="${x}" y="96" width="546" height="270" rx="14" fill="#0D1636" stroke="${C.line}"/>
-<text class="b" x="${x + 32}" y="138" font-size="14" fill="${C.muted}">${esc(kind)}</text>
-<text class="d7" x="${x + 32}" y="176" font-size="32" fill="${C.ink}">${esc(name)}</text>
-${lines.map((l, i) => `<text class="b" x="${x + 32}" y="${216 + i * 26}" font-size="16" fill="${C.text}">${esc(l)}</text>`).join("\n")}
-${chips}`;
-}
-fs.writeFileSync(out("live.svg"), panel({ w: 1200, h: 400, title: "Live now", label: "Live now: ArmaLK Bot, a Discord bot for Arma 3 operation sign-ups, and Zeus Portal, a web portal where Zeus staff plan events and confirm attendance. Built with Python, discord.py, aiohttp and SQLite.",
-  css: ".p{animation:p 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}@keyframes p{to{transform:scale(2.6);opacity:0}}@media (prefers-reduced-motion:reduce){.p{animation:none;opacity:0}}",
-  body: `<circle class="p" cx="996" cy="43" r="6" fill="${C.green}"/><circle cx="996" cy="43" r="6" fill="${C.green}"/>
-<text class="b5" x="1164" y="48" font-size="14" fill="${C.text}" text-anchor="end">Testing with Zeus staff</text>
-${card(36, "ArmaLK Bot", "Discord bot, ArmaLK Arma 3 community", ["One-click sign-ups for operations and events,", "with slot limits, a waitlist and reminders", "60 and 15 minutes before the start."], ["Python", "discord.py", "SQLite"])}
-${card(618, "Zeus Portal", "Web portal for Zeus staff", ["Sign in with Discord to plan events and", "confirm who turned up, so mission counts", "stay honest. Includes a members leaderboard."], ["Python", "aiohttp", "Discord sign-in"])}` }));
+// Snapshot of PROJECT-ARMALK-BOT on 2026-12-23, used until the workflow can read the repo.
+fs.writeFileSync(out("live.svg"), liveSvg({ version: "1.0.0", lastCommit: "2026-12-22T13:46:00Z", commits30: 44 }));
+
+// Same shape as the Discord card (410 x 91) so the two sit side by side at equal height.
+fs.writeFileSync(out("off-track.svg"), panel({ w: 820, h: 182, label: "Off track: building Arma 3 missions for the ArmaLK community and playing PUBG Mobile.",
+  body: `<text class="d" x="36" y="50" font-size="22" fill="${C.text}">Off track</text>
+<rect x="36" y="62" width="30" height="3" fill="${C.red}"/><rect x="69" y="62" width="9" height="3" fill="${C.yellow}"/>
+<text class="b" x="36" y="108" font-size="19" fill="${C.text}">Building Arma 3 missions for the ArmaLK community.</text>
+<text class="b" x="36" y="142" font-size="19" fill="${C.text}">Playing PUBG Mobile.</text>` }));
+
+// Chequered flag strip that ends the page.
+const sq = 12, cols = 1200 / sq;
+let cells = "";
+for (let c = 0; c < cols; c++) for (let r = 0; r < 2; r++) if ((c + r) % 2 === 0) cells += `<rect x="${c * sq}" y="${r * sq}" width="${sq}" height="${sq}"/>`;
+fs.writeFileSync(out("finish.svg"), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 24" width="1200" height="24" role="img" aria-label="Chequered flag">
+<clipPath id="r"><rect width="1200" height="24" rx="8"/></clipPath><g clip-path="url(#r)"><rect width="1200" height="24" fill="#DCE4FF"/><g fill="#0D1636">${cells}</g></g></svg>
+`);
 console.log("static SVGs written");
