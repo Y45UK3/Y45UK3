@@ -10,10 +10,9 @@ I'm also studying for a Diploma in Network Engineering at NIBM.
 
 | Project | What it does | Built with |
 | :-- | :-- | :-- |
-| **Invoice Platform** | Creates and manages invoices for InGame Esports | Next.js, TypeScript, PostgreSQL |
-| **FlowTrack** | Tracks personal spending, bills and budgets | JavaScript, Firebase |
+| **Invoice Platform** (paused) | Creates and manages invoices for InGame Esports | Next.js, TypeScript, PostgreSQL |
 
-The code for these is private. The [portfolio](https://y45uk3.github.io/#projects) covers each one in more detail.
+The code is private. The [portfolio](https://y45uk3.github.io/#projects) covers each one in more detail.
 
 ## Find me on Discord
 
