@@ -2,7 +2,7 @@
 // Keep the file path and the schema stable: the portfolio reads both.
 import fs from "node:fs";
 import path from "node:path";
-import { contributionsSvg, languagesSvg, liveSvg } from "./svg-kit.mjs";
+import { activitySvg, languagesSvg, projectTiles } from "./svg-kit.mjs";
 
 const owner = process.env.GITHUB_REPOSITORY_OWNER || "Y45UK3";
 const token = process.env.PROFILE_TOKEN || process.env.GITHUB_TOKEN;
@@ -186,7 +186,7 @@ if (!repos.length) throw new Error("No repositories available for activity detec
 
 const activity = await portfolioActivity(repos);
 fs.writeFileSync(path.join(outDir, "portfolio-activity.json"), JSON.stringify(activity, null, 2) + "\n");
-if (activity.contributions) fs.writeFileSync(path.join(outDir, "contributions.svg"), contributionsSvg(activity.contributions));
+if (activity.contributions) fs.writeFileSync(path.join(outDir, "activity.svg"), activitySvg(activity.contributions));
 
 // Only a token that sees private repos gives a true language split; otherwise keep the committed chart.
 if (process.env.PROFILE_TOKEN) {
@@ -194,9 +194,9 @@ if (process.env.PROFILE_TOKEN) {
   for (const repo of repos) {
     for (const [lang, n] of Object.entries(await gh(repo.languages_url))) bytes[lang] = (bytes[lang] || 0) + n;
   }
-  if (Object.keys(bytes).length) fs.writeFileSync(path.join(outDir, "languages.svg"), languagesSvg(bytes));
+  if (Object.keys(bytes).length) fs.writeFileSync(path.join(outDir, "stack.svg"), languagesSvg(bytes));
 
-  // Live now panel: version, last commit and 30-day commit count from the private bot repo.
+  // Project tiles: version, commands, tests, last commit and 30-day commits from the private bot repo.
   try {
     const bot = "https://api.github.com/repos/" + owner + "/PROJECT-ARMALK-BOT";
     const since = new Date(Date.now() - 30 * 864e5).toISOString();
@@ -209,9 +209,14 @@ if (process.env.PROFILE_TOKEN) {
     }
     const meta = await gh(bot + "/contents/pyproject.toml");
     const version = Buffer.from(meta.content, "base64").toString().match(/^version\s*=\s*"([^"]+)"/m)?.[1] || "1.0.0";
-    fs.writeFileSync(path.join(outDir, "live.svg"), liveSvg({ version, lastCommit: latest.commit.committer.date, commits30 }));
+    const raw = async f => Buffer.from((await gh(bot + "/contents/" + f)).content, "base64").toString();
+    const commands = new Set((await raw("README.md")).match(/`\/[a-z-]+/g) || []).size;
+    let tests = 0;
+    for (const f of await gh(bot + "/contents/tests")) if (f.name.endsWith(".py")) tests += ((await raw(f.path)).match(/^\s*(async )?def test_/gm) || []).length;
+    const tiles = projectTiles({ version, lastCommit: latest.commit.committer.date, commits30, commands, tests });
+    for (const [f, svg] of Object.entries(tiles)) fs.writeFileSync(path.join(outDir, f), svg);
   } catch (error) {
-    console.warn("Live now panel unchanged:", error.message);
+    console.warn("Project tiles unchanged:", error.message);
   }
 }
 

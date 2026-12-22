@@ -40,3 +40,13 @@
 - Languages: brand logos from Simple Icons (`icons.mjs`, CC0).
 - Discord card now sits beside an Off track panel; a chequered strip ends the page.
 - Auto-update of Live now and Languages needs the `PROFILE_TOKEN` secret (read access to all repos). Without it the committed snapshots stay.
+
+## 2026-12-23 — v3: audit fixes
+
+- Problem (audit): panels were drawn at 1200px and shrunk to ~808px, so text was ~9px on desktop and ~4px on phones; fake placeholder bars; identical cards; a mostly empty chart; thin Off track panel; low-contrast S labels.
+- Fix: every tile is drawn at its real display size (808 hero/flag, 396 tiles, 264 links). Tiles wrap to one column on phones. A separate 396px phone header (`hero-phone.svg`) via `<picture>`.
+- Project tiles show real facts from PROJECT-ARMALK-BOT: version, slash commands (11, from the README), automated tests (62, `def test_` in tests/), last update, 30-day commits.
+- Activity tile: total, active days, best month and a 12-month trend line.
+- Asset files renamed (hero, link-*, project-*, activity, stack, offtrack, flag) so GitHub's image cache can't serve old versions.
+- `update-activity.mjs` and the workflow write the new names. Languages and project tiles still refresh only when the PROFILE_TOKEN secret is set.
+- Checked: local render at 808px and 358px (Playwright); command and test counts checked against the bot repo via the API.

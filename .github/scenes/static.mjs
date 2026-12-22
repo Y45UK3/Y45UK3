@@ -1,41 +1,29 @@
-// Builds the profile SVGs that only change by hand: link buttons, Off track panel, footer,
-// and the starting copy of the Live now panel (the workflow redraws it when it can read the bot repo).
-// Run from the repo root: node .github/scenes/static.mjs
+// Builds the profile SVGs that only change by hand. Run from the repo root: node .github/scenes/static.mjs
+// The workflow redraws the project, activity and languages tiles from live data.
 import fs from "node:fs";
-import { panel, C, esc, liveSvg, logoTile } from "../scripts/svg-kit.mjs";
+import { tile, C, esc, logoTile, projectTiles } from "../scripts/svg-kit.mjs";
 const out = f => ".github/assets/" + f;
 
-// Three buttons share one 1200-wide row: outer edges line up with the panels, 12px gaps between.
-function button(file, frame, label, sub, tile) {
-  const x = frame[0] + 22;
-  fs.writeFileSync(out(file), panel({ w: 400, h: 84, frame, label: `${label}: ${sub}`,
-    body: `${tile(x, 22)}
-<text class="d7" x="${x + 56}" y="41" font-size="21" fill="${C.ink}">${esc(label)}</text>
-<text class="b" x="${x + 56}" y="62" font-size="14" fill="${C.muted}">${esc(sub)}</text>` }));
+function link(file, name, sub, icon) {
+  fs.writeFileSync(out(file), tile({ w: 264, h: 72, label: `${name}: ${sub}`,
+    body: `${icon(18, 18)}<text class="d7" x="68" y="35" font-size="18" fill="${C.ink}">${esc(name)}</text><text class="b" x="68" y="54" font-size="13" fill="${C.muted}">${esc(sub)}</text>` }));
 }
-const flag = (x, y) => `<rect x="${x}" y="${y}" width="40" height="40" rx="10" fill="${C.red}"/>` +
-  [0, 1, 2, 3].map(r => [0, 1, 2, 3].map(c => (r + c) % 2 ? "" : `<rect x="${x + 8 + c * 6}" y="${y + 8 + r * 6}" width="6" height="6" fill="#fff"/>`).join("")).join("") +
-  `<rect x="${x + 8}" y="${y + 32}" width="2" height="0" fill="#fff"/><path d="M${x + 8} ${y + 8}v26" stroke="#fff" stroke-width="2"/>`;
-const linkedin = (x, y) => `<rect x="${x}" y="${y}" width="40" height="40" rx="10" fill="#0A66C2"/><text class="d7" x="${x + 20}" y="${y + 28}" font-size="21" fill="#fff" text-anchor="middle">in</text>`;
-button("btn-portfolio.svg", [0, 394], "Portfolio", "y45uk3.github.io", flag);
-button("btn-linkedin.svg", [6, 394], "LinkedIn", "Thumula Kulajitha", linkedin);
-button("btn-discord.svg", [6, 400], "Discord", "y45uk3", (x, y) => logoTile("Discord", x, y, 40));
+const square = (fill, inner) => (x, y) => `<rect x="${x}" y="${y}" width="36" height="36" rx="9" fill="${fill}"/>${inner(x, y)}`;
+link("link-portfolio.svg", "Portfolio", "y45uk3.github.io", square(C.red, (x, y) => `<text class="d7" x="${x + 18}" y="${y + 25}" font-size="17" fill="#fff" text-anchor="middle">Y</text>`));
+link("link-linkedin.svg", "LinkedIn", "Thumula Kulajitha", square("#0A66C2", (x, y) => `<text class="d7" x="${x + 18}" y="${y + 25}" font-size="18" fill="#fff" text-anchor="middle">in</text>`));
+link("link-discord.svg", "Discord", "y45uk3", (x, y) => logoTile("Discord", x, y, 36));
 
-// Snapshot of PROJECT-ARMALK-BOT on 2026-12-23, used until the workflow can read the repo.
-fs.writeFileSync(out("live.svg"), liveSvg({ version: "1.0.0", lastCommit: "2026-12-22T13:46:00Z", commits30: 44 }));
+// Snapshot of PROJECT-ARMALK-BOT on 2026-12-23: README lists 11 slash commands, tests/ has 62 tests.
+for (const [f, svg] of Object.entries(projectTiles({ version: "1.0.0", lastCommit: "2026-12-22T13:46:00Z", commits30: 44, commands: 11, tests: 62 }))) fs.writeFileSync(out(f), svg);
 
-// Same shape as the Discord card (410 x 91) so the two sit side by side at equal height.
-fs.writeFileSync(out("off-track.svg"), panel({ w: 820, h: 182, label: "Off track: building Arma 3 missions for the ArmaLK community and playing PUBG Mobile.",
-  body: `<text class="d" x="36" y="50" font-size="22" fill="${C.text}">Off track</text>
-<rect x="36" y="62" width="30" height="3" fill="${C.red}"/><rect x="69" y="62" width="9" height="3" fill="${C.yellow}"/>
-<text class="b" x="36" y="108" font-size="19" fill="${C.text}">Building Arma 3 missions for the ArmaLK community.</text>
-<text class="b" x="36" y="142" font-size="19" fill="${C.text}">Playing PUBG Mobile.</text>` }));
+// Same size as the Discord card at 396px wide, so the two sit side by side.
+fs.writeFileSync(out("offtrack.svg"), tile({ h: 88, label: "Off track: PUBG Mobile, and building Arma 3 missions for the ArmaLK community.",
+  body: `<text class="b5" x="20" y="27" font-size="13" fill="${C.muted}">Off track</text>
+${logoTile("PUBG", 20, 40, 30)}<text class="b5" x="58" y="60" font-size="15" fill="${C.text}">PUBG Mobile</text>
+<rect x="180" y="40" width="30" height="30" rx="7" fill="#2F3B2A"/><text class="d7" x="195" y="60" font-size="13" fill="#C9D6A3" text-anchor="middle">A3</text>
+<text class="b5" x="218" y="53" font-size="15" fill="${C.text}">Arma 3 missions</text><text class="b" x="218" y="70" font-size="12" fill="${C.muted}">for ArmaLK</text>` }));
 
-// Chequered flag strip that ends the page.
-const sq = 12, cols = 1200 / sq;
-let cells = "";
-for (let c = 0; c < cols; c++) for (let r = 0; r < 2; r++) if ((c + r) % 2 === 0) cells += `<rect x="${c * sq}" y="${r * sq}" width="${sq}" height="${sq}"/>`;
-fs.writeFileSync(out("finish.svg"), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 24" width="1200" height="24" role="img" aria-label="Chequered flag">
-<clipPath id="r"><rect width="1200" height="24" rx="8"/></clipPath><g clip-path="url(#r)"><rect width="1200" height="24" fill="#DCE4FF"/><g fill="#0D1636">${cells}</g></g></svg>
-`);
+const sq = 10; let cells = "";
+for (let c = 0; c < 808 / sq; c++) for (let r = 0; r < 2; r++) if ((c + r) % 2 === 0) cells += `<rect x="${c * sq}" y="${r * sq}" width="${sq}" height="${sq}"/>`;
+fs.writeFileSync(out("flag.svg"), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 808 20" width="808" height="20" role="img" aria-label="Chequered flag"><clipPath id="r"><rect width="808" height="20" rx="6"/></clipPath><g clip-path="url(#r)"><rect width="808" height="20" fill="#DCE4FF"/><g fill="${C.tile}">${cells}</g></g></svg>\n`);
 console.log("static SVGs written");
