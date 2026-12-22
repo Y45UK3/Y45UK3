@@ -25,3 +25,10 @@
 - The Discord card needs the account to stay in the Lanyard Discord server, and the `lanyard.cnrad.dev` service to be up.
 
 **Rollback:** revert the merge commit.
+
+## 2026-12-23: timing-screen redesign (branch `profile-pitwall`)
+
+- Style: F1 timing screen in navy, red and yellow, modelled on the level of detail in yanukadeneth99's profile.
+- New SVGs: header (lapping car), link buttons, Live now panel (ArmaLK Bot, Zeus Portal), monthly contributions, languages. Fonts are embedded subsets of Chakra Petch and Inter.
+- `update-activity.mjs` now redraws `contributions.svg` every two hours. `languages.svg` is redrawn only when the `PROFILE_TOKEN` secret is set, because without it the workflow sees public repos only. The committed chart was computed from all repos on 2026-12-23.
+- Static SVGs: `node .github/scenes/static.mjs`. Header: `python3 .github/scenes/header.py`.
