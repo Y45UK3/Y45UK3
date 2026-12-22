@@ -1,8 +1,10 @@
-// Shared look for the profile SVGs: navy panel, red and yellow accents, embedded fonts.
+// Shared look for the profile SVGs. Tiles are drawn at the size GitHub shows them
+// (README column is about 810px wide), so a font-size here is the real pixel size.
 import { chakra600, chakra700, inter400, inter500 } from "./fonts.mjs";
 import { icons } from "./icons.mjs";
 
-export const C = { red: "#E30118", yellow: "#FFC906", purple: "#A27BFF", green: "#3DDC84", ink: "#FFFFFF", text: "#DCE4FF", muted: "#9FB0DE", line: "#24335F", bar: "#3A4C86" };
+export const C = { red: "#E30118", yellow: "#FFC906", green: "#3DDC84", ink: "#FFFFFF", text: "#DCE4FF", muted: "#A9B8E3", line: "#26366A", bar: "#3A4C86", tile: "#0D1636" };
+export const TILE = 396; // two tiles fit side by side on desktop and stack on phones
 
 export const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
@@ -12,99 +14,88 @@ const fontCss = `@font-face{font-family:D;font-weight:600;src:url(data:font/woff
 @font-face{font-family:B;font-weight:500;src:url(data:font/woff2;base64,${inter500})}
 .d{font-family:D,sans-serif;font-weight:600}.d7{font-family:D,sans-serif;font-weight:700}.b{font-family:B,sans-serif}.b5{font-family:B,sans-serif;font-weight:500}`;
 
-// A panel with a title and the red-yellow underline used in the header.
-export function panel({ w, h, title, aside = "", label, css = "", body, frame = [0, w] }) {
+export function tile({ w = TILE, h, label, css = "", body }) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${esc(label)}">
 <title>${esc(label)}</title>
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0D1636"/><stop offset="1" stop-color="#14204A"/></linearGradient></defs>
 <style>${fontCss}${css}</style>
-<rect x="${frame[0]}" width="${frame[1] - frame[0]}" height="${h}" rx="18" fill="url(#bg)"/>
-${title ? `<text class="d" x="36" y="50" font-size="22" fill="${C.text}">${esc(title)}</text>
-<rect x="36" y="62" width="30" height="3" fill="${C.red}"/><rect x="69" y="62" width="9" height="3" fill="${C.yellow}"/>` : ""}
-${aside ? `<text class="b" x="${w - 36}" y="48" font-size="14" fill="${C.muted}" text-anchor="end">${esc(aside)}</text>` : ""}
+<rect x=".5" y=".5" width="${w - 1}" height="${h - 1}" rx="14" fill="${C.tile}" stroke="${C.line}"/>
 ${body}
 </svg>
 `;
 }
 
-// Monthly contributions as a bar chart; the current month is red.
-export function contributionsSvg(c) {
-  const w = 1200, h = 340, months = c.months, max = Math.max(1, ...months.map(m => m.count));
-  const left = 36, right = w - 36, top = 110, base = 290, step = (right - left) / months.length, bw = step * 0.56;
-  const bars = months.map((m, i) => {
-    const bh = m.count ? Math.max(4, (base - top) * m.count / max) : 2, x = left + i * step + (step - bw) / 2, last = i === months.length - 1;
-    return `<rect x="${x.toFixed(1)}" y="${(base - bh).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${last ? C.red : m.count ? C.bar : C.line}"/>
-${m.count ? `<text class="b5" x="${(x + bw / 2).toFixed(1)}" y="${(base - bh - 8).toFixed(1)}" font-size="13" fill="${last ? C.ink : C.text}" text-anchor="middle">${m.count}</text>` : ""}
-<text class="b" x="${(x + bw / 2).toFixed(1)}" y="${base + 24}" font-size="13" fill="${C.muted}" text-anchor="middle">${esc(m.label)}</text>`;
-  }).join("\n");
-  return panel({
-    w, h, title: `${c.total} contributions in the last 12 months`, aside: `${c.activeDays} active days`,
-    label: `${c.total} GitHub contributions in the last 12 months, ${c.currentMonth} this month`,
-    body: `<path d="M${left} ${base + .5}H${right}" stroke="${C.line}"/>\n${bars}`,
-  });
-}
+const t = (x, y, s, cls, size, fill, extra = "") => `<text class="${cls}" x="${x}" y="${y}" font-size="${size}" fill="${fill}"${extra}>${esc(s)}</text>`;
+const label = (x, y, s) => t(x, y, s, "b5", 13, C.muted);
 
-// A logo on a rounded tile in the brand colour; plain tile if the logo is unknown.
 export function logoTile(name, x, y, size = 28) {
   const ic = icons[name], k = (size * 0.62) / 24, pad = (size - 24 * k) / 2;
   // Dark logo on light brand colours (JavaScript yellow), white on the rest.
   const lum = ic ? [1, 3, 5].map(i => parseInt(ic.hex.slice(i, i + 2), 16)).reduce((a, v, i) => a + v * [0.299, 0.587, 0.114][i], 0) : 0;
   return `<rect x="${x}" y="${y}" width="${size}" height="${size}" rx="${size * 0.24}" fill="${ic ? ic.hex : C.bar}"/>` +
-    (ic ? `<path transform="translate(${x + pad} ${y + pad}) scale(${k.toFixed(4)})" fill="${lum > 170 ? "#0D1636" : "#fff"}" d="${ic.path}"/>` : "");
+    (ic ? `<path transform="translate(${x + pad} ${y + pad}) scale(${k.toFixed(4)})" fill="${lum > 170 ? C.tile : "#fff"}" d="${ic.path}"/>` : "");
+}
+
+const chips = (x, y, list) => list.map(s => { const w = 20 + s.length * 7.6, r = `<rect x="${x}" y="${y}" width="${w.toFixed(0)}" height="26" rx="13" fill="none" stroke="${C.bar}"/>` + t((x + w / 2).toFixed(1), y + 17.5, s, "b5", 13, C.text, ' text-anchor="middle"'); x += w + 8; return r; }).join("");
+const fact = (x, y, value, name, color = C.ink) => t(x, y, value, "d7", 24, color) + t(x, y + 20, name, "b", 13, C.muted);
+
+// One project. Facts are real numbers from the repo; repo stats are refreshed by the workflow.
+export function projectSvg({ name, kind, lines, facts, stack, live = false }) {
+  const h = 300;
+  return tile({ h, label: `${name}: ${kind}. ${lines.join(" ")} ${facts.map(f => f[0] + " " + f[1]).join(", ")}.`,
+    css: ".p{animation:p 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}@keyframes p{to{transform:scale(2.4);opacity:0}}@media (prefers-reduced-motion:reduce){.p{animation:none;opacity:0}}",
+    body: `${label(24, 36, kind)}
+${live ? `<circle class="p" cx="364" cy="31" r="5" fill="${C.green}"/><circle cx="364" cy="31" r="5" fill="${C.green}"/>` : ""}
+${t(24, 72, name, "d7", 30, C.ink)}
+${lines.map((l, i) => t(24, 104 + i * 22, l, "b", 15, C.text)).join("\n")}
+<path d="M24 170.5H372" stroke="${C.line}"/>
+${facts.map((f, i) => fact(24 + i * 122, 206, f[0], f[1], f[2])).join("\n")}
+${chips(24, 252, stack)}` });
+}
+
+// Contributions: one big number, three supporting numbers and a 12-month trend line.
+export function activitySvg(c) {
+  const m = c.months, max = Math.max(1, ...m.map(x => x.count)), best = m.reduce((a, b) => (b.count > a.count ? b : a));
+  const x0 = 24, x1 = 372, y0 = 236, y1 = 136, step = (x1 - x0) / (m.length - 1);
+  const pts = m.map((v, i) => [x0 + i * step, y0 - (y0 - y1) * v.count / max]);
+  const line = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join("");
+  const last = pts[pts.length - 1];
+  return tile({ h: 300, label: `${c.total} GitHub contributions in the last 12 months, ${c.activeDays} active days, best month ${best.label} with ${best.count}, ${c.currentMonth} this month.`,
+    body: `${label(24, 36, "GitHub activity, last 12 months")}
+${t(24, 86, String(c.total), "d7", 48, C.ink)}${t(24, 108, "contributions", "b", 14, C.muted)}
+${fact(168, 70, String(c.activeDays), "active days")}${fact(272, 70, String(best.count), "best, " + best.label)}
+<path d="${line}L${x1} ${y0}L${x0} ${y0}Z" fill="${C.red}" fill-opacity=".14"/>
+<path d="${line}" fill="none" stroke="${C.red}" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="4.5" fill="${C.yellow}"/>
+<path d="M${x0} ${y0 + .5}H${x1}" stroke="${C.line}"/>
+${t(x0, 262, m[0].label, "b", 13, C.muted)}${t(x1, 262, m[m.length - 1].label + ": " + c.currentMonth, "b5", 13, C.text, ' text-anchor="end"')}` });
 }
 
 // Share of code by language across all repositories, no repository names.
 export function languagesSvg(bytes) {
   const total = Object.values(bytes).reduce((a, b) => a + b, 0);
   const rows = Object.entries(bytes).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k, v]) => [k, v * 100 / total]);
-  const w = 1200, h = 230, x0 = 36, bw = w - 72;
-  let x = x0;
-  const shown = rows.reduce((a, r) => a + r[1], 0);
-  const strip = rows.map(([k, p]) => { const ww = bw * p / shown, r = `<rect x="${x.toFixed(1)}" y="92" width="${Math.max(ww - 2, 1).toFixed(1)}" height="10" fill="${icons[k]?.hex || C.bar}"/>`; x += ww; return r; }).join("");
-  const list = rows.map(([k, p], i) => {
-    const cx = x0 + (i % 3) * 384, cy = 128 + Math.floor(i / 3) * 46;
-    return `${logoTile(k, cx, cy)}<text class="b5" x="${cx + 42}" y="${cy + 19}" font-size="16" fill="${C.text}">${esc(k)}</text><text class="d" x="${cx + 330}" y="${cy + 19}" font-size="16" fill="${C.muted}" text-anchor="end">${p.toFixed(1)}%</text>`;
-  }).join("\n");
-  return panel({ w, h, title: "Languages", aside: "All repositories", label: "Languages: " + rows.map(([k, p]) => `${k} ${p.toFixed(0)}%`).join(", "),
-    body: `<clipPath id="s"><rect x="${x0}" y="92" width="${bw}" height="10" rx="5"/></clipPath><g clip-path="url(#s)">${strip}</g>\n${list}` });
+  const shown = rows.reduce((a, r) => a + r[1], 0), bw = 348;
+  let x = 24;
+  const strip = rows.map(([k, p]) => { const ww = bw * p / shown, r = `<rect x="${x.toFixed(1)}" y="56" width="${Math.max(ww - 2, 1).toFixed(1)}" height="8" fill="${icons[k]?.hex || C.bar}"/>`; x += ww; return r; }).join("");
+  const list = rows.map(([k, p], i) => { const cx = 24 + (i % 2) * 180, cy = 88 + Math.floor(i / 2) * 64;
+    return logoTile(k, cx, cy, 32) + t(cx + 44, cy + 14, k, "b5", 15, C.text) + t(cx + 44, cy + 32, p.toFixed(1) + "%", "d", 14, C.muted); }).join("\n");
+  return tile({ h: 300, label: "Languages across all repositories: " + rows.map(([k, p]) => `${k} ${p.toFixed(0)}%`).join(", "),
+    body: `${label(24, 36, "Languages, all repositories")}
+<clipPath id="s"><rect x="24" y="56" width="${bw}" height="8" rx="4"/></clipPath><g clip-path="url(#s)">${strip}</g>
+${list}` });
 }
 
-const chip = (x, y, t) => { const w = 18 + t.length * 8.2; return [`<rect x="${x}" y="${y}" width="${w.toFixed(0)}" height="28" rx="14" fill="none" stroke="${C.bar}"/><text class="b5" x="${(x + w / 2).toFixed(1)}" y="${y + 19}" font-size="13" fill="${C.text}" text-anchor="middle">${esc(t)}</text>`, x + w + 8]; };
-
-function projectCard(x, name, kind, lines, stack, art) {
-  let cx = x + 32, chips = "";
-  for (const t of stack) { const [s, nx] = chip(cx, 300, t); chips += s; cx = nx; }
-  return `<rect x="${x}" y="96" width="546" height="250" rx="14" fill="#0D1636" stroke="${C.line}"/>
-<text class="b" x="${x + 32}" y="136" font-size="14" fill="${C.muted}">${esc(kind)}</text>
-<text class="d7" x="${x + 32}" y="172" font-size="32" fill="${C.ink}">${esc(name)}</text>
-${lines.map((l, i) => `<text class="b" x="${x + 32}" y="${210 + i * 24}" font-size="15" fill="${C.text}">${esc(l)}</text>`).join("\n")}
-${chips}
-${art}`;
-}
-
-// Sign-up buttons as they appear on an operation post in Discord.
-function signupArt(x, y) {
-  const b = (dy, label, c) => `<rect x="${x}" y="${y + dy}" width="132" height="34" rx="8" fill="${c}" fill-opacity=".16" stroke="${c}"/><text class="b5" x="${x + 66}" y="${y + dy + 22}" font-size="14" fill="${C.ink}" text-anchor="middle">${label}</text>`;
-  return `<rect x="${x - 14}" y="${y - 14}" width="160" height="150" rx="10" fill="#14204A"/>` + b(0, "Accept", C.green) + b(42, "Maybe", C.muted) + b(84, "Decline", C.red);
-}
-
-// An attendance list being ticked off by a Zeus.
-function attendanceArt(x, y) {
-  const row = i => { const yy = y + i * 34, done = i < 3; return `<rect x="${x}" y="${yy}" width="18" height="18" rx="4" fill="${done ? C.green : "none"}" stroke="${done ? C.green : C.bar}"/>${done ? `<path d="M${x + 4} ${yy + 9}l4 4 6-8" fill="none" stroke="#0D1636" stroke-width="2.2"/>` : ""}<rect x="${x + 30}" y="${yy + 5}" width="${[90, 70, 100, 60][i]}" height="8" rx="4" fill="${C.bar}"/>`; };
-  return `<rect x="${x - 14}" y="${y - 14}" width="160" height="150" rx="10" fill="#14204A"/>` + [0, 1, 2, 3].map(row).join("");
-}
-
-// Live projects with numbers from the bot repo; refreshed by the workflow when it can read the repo.
-export function liveSvg(st) {
-  const fmt = d => new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Colombo" });
-  const stats = [["Version", "v" + st.version], ["Last update", fmt(st.lastCommit)], ["Commits, last 30 days", String(st.commits30)], ["Status", "Testing with Zeus staff"]];
-  const strip = stats.map(([k, v], i) => { const x = 36 + i * 282; return `<text class="b" x="${x}" y="392" font-size="13" fill="${C.muted}">${esc(k)}</text><text class="d" x="${x + (i === 3 ? 18 : 0)}" y="418" font-size="20" fill="${i === 3 ? C.green : C.ink}">${esc(v)}</text>`; }).join("\n");
-  return panel({ w: 1200, h: 446, title: "Live now", aside: "Updated from the repo",
-    label: `Live now: ArmaLK Bot and Zeus Portal, version ${st.version}, ${st.commits30} commits in the last 30 days, in testing with Zeus staff.`,
-    css: ".p{animation:p 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}@keyframes p{to{transform:scale(2.6);opacity:0}}@media (prefers-reduced-motion:reduce){.p{animation:none;opacity:0}}",
-    body: `${projectCard(36, "ArmaLK Bot", "Discord bot, ArmaLK Arma 3 community", ["One-click sign-ups for operations", "and events, with slot limits, a", "waitlist and reminders."], ["Python", "discord.py", "SQLite"], signupArt(404, 126))}
-${projectCard(618, "Zeus Portal", "Web portal for Zeus staff", ["Plan events and confirm who", "turned up, so mission counts", "stay honest. Discord sign-in."], ["Python", "aiohttp", "Discord sign-in"], attendanceArt(986, 126))}
-<path d="M36 364.5H1164" stroke="${C.line}"/>
-${strip}
-<circle class="p" cx="${36 + 3 * 282 + 5}" cy="411" r="5" fill="${C.green}"/><circle cx="${36 + 3 * 282 + 5}" cy="411" r="5" fill="${C.green}"/>` });
+// Facts about the bot repo, used by both project tiles.
+export function projectTiles(st) {
+  const date = new Date(st.lastCommit).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Asia/Colombo" });
+  return {
+    "project-armalk.svg": projectSvg({ name: "ArmaLK Bot", kind: "Discord bot, live", live: true,
+      lines: ["Sign-ups for ArmaLK Arma 3 operations", "with slot limits, a waitlist and reminders."],
+      facts: [["v" + st.version, "version"], [String(st.commands), "slash commands"], [String(st.tests), "automated tests"]],
+      stack: ["Python", "discord.py", "SQLite"] }),
+    "project-zeus.svg": projectSvg({ name: "Zeus Portal", kind: "Web portal, testing with Zeus staff", live: true,
+      lines: ["Zeus staff plan events and confirm who", "turned up, so mission counts stay honest."],
+      facts: [[date, "last update"], [String(st.commits30), "commits, 30 days"], ["Zeus", "role-only sign-in", C.yellow]],
+      stack: ["Python", "aiohttp", "Discord sign-in"] }),
+  };
 }
