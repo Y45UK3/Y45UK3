@@ -2,6 +2,7 @@
 // Keep the file path and the schema stable: the portfolio reads both.
 import fs from "node:fs";
 import path from "node:path";
+import { contributionsSvg, languagesSvg } from "./svg-kit.mjs";
 
 const owner = process.env.GITHUB_REPOSITORY_OWNER || "Y45UK3";
 const token = process.env.PROFILE_TOKEN || process.env.GITHUB_TOKEN;
@@ -183,9 +184,17 @@ async function portfolioActivity(repos) {
 const repos = await listRepos();
 if (!repos.length) throw new Error("No repositories available for activity detection.");
 
-fs.writeFileSync(
-  path.join(outDir, "portfolio-activity.json"),
-  JSON.stringify(await portfolioActivity(repos), null, 2) + "\n",
-);
+const activity = await portfolioActivity(repos);
+fs.writeFileSync(path.join(outDir, "portfolio-activity.json"), JSON.stringify(activity, null, 2) + "\n");
+if (activity.contributions) fs.writeFileSync(path.join(outDir, "contributions.svg"), contributionsSvg(activity.contributions));
+
+// Only a token that sees private repos gives a true language split; otherwise keep the committed chart.
+if (process.env.PROFILE_TOKEN) {
+  const bytes = {};
+  for (const repo of repos) {
+    for (const [lang, n] of Object.entries(await gh(repo.languages_url))) bytes[lang] = (bytes[lang] || 0) + n;
+  }
+  if (Object.keys(bytes).length) fs.writeFileSync(path.join(outDir, "languages.svg"), languagesSvg(bytes));
+}
 
 console.log("Portfolio activity refreshed.");
