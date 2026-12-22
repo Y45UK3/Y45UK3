@@ -50,7 +50,8 @@ export function languagesSvg(bytes) {
   const rows = Object.entries(bytes).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k, v]) => [k, v * 100 / total]);
   const w = 1200, h = 220, x0 = 36, bw = w - 72;
   let x = x0;
-  const strip = rows.map(([k, p]) => { const ww = bw * p / 100, r = `<rect x="${x.toFixed(1)}" y="92" width="${Math.max(ww - 2, 1).toFixed(1)}" height="12" fill="${palette[k] || C.bar}"/>`; x += ww; return r; }).join("");
+  const shown = rows.reduce((a, r) => a + r[1], 0);
+  const strip = rows.map(([k, p]) => { const ww = bw * p / shown, r = `<rect x="${x.toFixed(1)}" y="92" width="${Math.max(ww - 2, 1).toFixed(1)}" height="12" fill="${palette[k] || C.bar}"/>`; x += ww; return r; }).join("");
   const list = rows.map(([k, p], i) => {
     const cx = x0 + (i % 3) * 380, cy = 148 + Math.floor(i / 3) * 40;
     return `<circle cx="${cx + 6}" cy="${cy - 5}" r="6" fill="${palette[k] || C.bar}"/><text class="b5" x="${cx + 22}" y="${cy}" font-size="16" fill="${C.text}">${esc(k)}</text><text class="d" x="${cx + 330}" y="${cy}" font-size="16" fill="${C.muted}" text-anchor="end">${p.toFixed(1)}%</text>`;
