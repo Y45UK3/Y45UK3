@@ -57,3 +57,7 @@
 - The Discord card sits between two 4px `gap.svg` spacers so it lines up with the other tiles. Tile borders were removed to match it.
 - Project tiles: tech chips removed, tile shorter (232px). Activity and languages tiles shortened to 270px.
 - Image URLs carry `?v=4` so GitHub's cache serves the new files.
+
+## 2026-12-23 — project fact row alignment
+
+- The three facts on each project tile now line up with the divider above them: the first sits on the left edge, the second in the centre, the third on the right edge. Before, they sat at fixed steps and stopped short of the right edge. Image URLs moved to `?v=5`.

@@ -37,7 +37,7 @@ export function logoTile(name, x, y, size = 28) {
 }
 
 const chips = (x, y, list) => list.map(s => { const w = 20 + s.length * 7.6, r = `<rect x="${x}" y="${y}" width="${w.toFixed(0)}" height="26" rx="13" fill="none" stroke="${C.bar}"/>` + t((x + w / 2).toFixed(1), y + 17.5, s, "b5", 13, C.text, ' text-anchor="middle"'); x += w + 8; return r; }).join("");
-const fact = (x, y, value, name, color = C.ink) => t(x, y, value, "d7", 24, color) + t(x, y + 20, name, "b", 13, C.muted);
+const fact = (x, y, value, name, color = C.ink, anchor = "start") => { const a = ` text-anchor="${anchor}"`; return t(x, y, value, "d7", 24, color, a) + t(x, y + 20, name, "b", 13, C.muted, a); };
 
 // One project. Facts are real numbers from the repo; repo stats are refreshed by the workflow.
 export function projectSvg({ name, kind, lines, facts, stack, live = false }) {
@@ -49,7 +49,7 @@ ${live ? `<circle class="p" cx="364" cy="31" r="5" fill="${C.green}"/><circle cx
 ${t(24, 72, name, "d7", 30, C.ink)}
 ${lines.map((l, i) => t(24, 104 + i * 22, l, "b", 15, C.text)).join("\n")}
 <path d="M24 160.5H372" stroke="${C.line}"/>
-${facts.map((f, i) => fact(24 + i * 120, 202, f[0], f[1], f[2])).join("\n")}` });
+${facts.map((f, i) => fact([24, 198, 372][i], 202, f[0], f[1], f[2], ["start", "middle", "end"][i])).join("\n")}` });
 }
 
 // Contributions: one big number, three supporting numbers and a 12-month trend line.
