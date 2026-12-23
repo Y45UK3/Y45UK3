@@ -12,7 +12,7 @@
 <text class="b" x="24" y="104" font-size="15" fill="#DCE4FF">Sign-ups for ArmaLK Arma 3 operations</text>
 <text class="b" x="24" y="126" font-size="15" fill="#DCE4FF">with slot limits, a waitlist and reminders.</text>
 <path d="M24 160.5H372" stroke="#26366A"/>
-<text class="d7" x="24" y="202" font-size="24" fill="#FFFFFF">v1.0.0</text><text class="b" x="24" y="222" font-size="13" fill="#A9B8E3">version</text>
-<text class="d7" x="144" y="202" font-size="24" fill="#FFFFFF">11</text><text class="b" x="144" y="222" font-size="13" fill="#A9B8E3">slash commands</text>
-<text class="d7" x="264" y="202" font-size="24" fill="#FFFFFF">62</text><text class="b" x="264" y="222" font-size="13" fill="#A9B8E3">automated tests</text>
+<text class="d7" x="24" y="202" font-size="24" fill="#FFFFFF" text-anchor="start">v1.0.0</text><text class="b" x="24" y="222" font-size="13" fill="#A9B8E3" text-anchor="start">version</text>
+<text class="d7" x="198" y="202" font-size="24" fill="#FFFFFF" text-anchor="middle">11</text><text class="b" x="198" y="222" font-size="13" fill="#A9B8E3" text-anchor="middle">slash commands</text>
+<text class="d7" x="372" y="202" font-size="24" fill="#FFFFFF" text-anchor="end">62</text><text class="b" x="372" y="222" font-size="13" fill="#A9B8E3" text-anchor="end">automated tests</text>
 </svg>

@@ -12,7 +12,7 @@
 <text class="b" x="24" y="104" font-size="15" fill="#DCE4FF">Zeus staff plan events and confirm who</text>
 <text class="b" x="24" y="126" font-size="15" fill="#DCE4FF">turned up, so mission counts stay honest.</text>
 <path d="M24 160.5H372" stroke="#26366A"/>
-<text class="d7" x="24" y="202" font-size="24" fill="#FFFFFF">22 Dec</text><text class="b" x="24" y="222" font-size="13" fill="#A9B8E3">last update</text>
-<text class="d7" x="144" y="202" font-size="24" fill="#FFFFFF">44</text><text class="b" x="144" y="222" font-size="13" fill="#A9B8E3">commits, 30 days</text>
-<text class="d7" x="264" y="202" font-size="24" fill="#FFC906">Zeus</text><text class="b" x="264" y="222" font-size="13" fill="#A9B8E3">role-only sign-in</text>
+<text class="d7" x="24" y="202" font-size="24" fill="#FFFFFF" text-anchor="start">22 Dec</text><text class="b" x="24" y="222" font-size="13" fill="#A9B8E3" text-anchor="start">last update</text>
+<text class="d7" x="198" y="202" font-size="24" fill="#FFFFFF" text-anchor="middle">44</text><text class="b" x="198" y="222" font-size="13" fill="#A9B8E3" text-anchor="middle">commits, 30 days</text>
+<text class="d7" x="372" y="202" font-size="24" fill="#FFC906" text-anchor="end">Zeus</text><text class="b" x="372" y="222" font-size="13" fill="#A9B8E3" text-anchor="end">role-only sign-in</text>
 </svg>
