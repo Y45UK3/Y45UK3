@@ -41,15 +41,15 @@ const fact = (x, y, value, name, color = C.ink, anchor = "start") => { const a =
 
 // One project. Facts are real numbers from the repo; repo stats are refreshed by the workflow.
 export function projectSvg({ name, kind, lines, facts, stack, live = false }) {
-  const h = 232;
+  const h = 236;
   return tile({ h, label: `${name}: ${kind}. ${lines.join(" ")} ${facts.map(f => f[0] + " " + f[1]).join(", ")}.`,
     css: ".p{animation:p 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}@keyframes p{to{transform:scale(2.4);opacity:0}}@media (prefers-reduced-motion:reduce){.p{animation:none;opacity:0}}",
     body: `${label(24, 36, kind)}
 ${live ? `<circle class="p" cx="364" cy="31" r="5" fill="${C.green}"/><circle cx="364" cy="31" r="5" fill="${C.green}"/>` : ""}
 ${t(24, 72, name, "d7", 30, C.ink)}
 ${lines.map((l, i) => t(24, 104 + i * 22, l, "b", 15, C.text)).join("\n")}
-<path d="M24 160.5H372" stroke="${C.line}"/>
-${facts.map((f, i) => fact([24, 198, 372][i], 202, f[0], f[1], f[2], ["start", "middle", "end"][i])).join("\n")}` });
+<path d="M24 150.5H372" stroke="${C.line}"/>
+${facts.map((f, i) => fact([24, 198, 372][i], 190, f[0], f[1], f[2], ["start", "middle", "end"][i])).join("\n")}` });
 }
 
 // Contributions: one big number, three supporting numbers and a 12-month trend line.
@@ -89,11 +89,11 @@ ${list}` });
 export function projectTiles(st) {
   const date = new Date(st.lastCommit).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Asia/Colombo" });
   return {
-    "tile-armalk.svg": projectSvg({ name: "ArmaLK Bot", kind: "Discord bot, live", live: true,
+    "card-armalk.svg": projectSvg({ name: "ArmaLK Bot", kind: "Discord bot, live", live: true,
       lines: ["Sign-ups for ArmaLK Arma 3 operations", "with slot limits, a waitlist and reminders."],
       facts: [["v" + st.version, "version"], [String(st.commands), "slash commands"], [String(st.tests), "automated tests"]],
       stack: ["Python", "discord.py", "SQLite"] }),
-    "tile-zeus.svg": projectSvg({ name: "Zeus Portal", kind: "Web portal, testing with Zeus staff", live: true,
+    "card-zeus.svg": projectSvg({ name: "Zeus Portal", kind: "Web portal, testing with Zeus staff", live: true,
       lines: ["Zeus staff plan events and confirm who", "turned up, so mission counts stay honest."],
       facts: [[date, "last update"], [String(st.commits30), "commits, 30 days"], ["Zeus", "role-only sign-in", C.yellow]],
       stack: ["Python", "aiohttp", "Discord sign-in"] }),

@@ -65,3 +65,7 @@
 ## 2026-12-23 — cache fix
 
 - Renamed the project tile files to `tile-armalk.svg` / `tile-zeus.svg`. GitHub image servers seemed to ignore the `?v=` tag and kept serving the old tiles; a new file name cannot match an old saved copy.
+
+## 2026-12-23 — project tile spacing
+
+- Even padding in the project tiles: the fact labels no longer sit tight to the bottom edge. Divider at 150, facts at 190, height 236. Files renamed to `card-armalk.svg` / `card-zeus.svg` to get past the image cache.
