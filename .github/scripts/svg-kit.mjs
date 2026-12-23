@@ -89,11 +89,11 @@ ${list}` });
 export function projectTiles(st) {
   const date = new Date(st.lastCommit).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Asia/Colombo" });
   return {
-    "project-armalk.svg": projectSvg({ name: "ArmaLK Bot", kind: "Discord bot, live", live: true,
+    "tile-armalk.svg": projectSvg({ name: "ArmaLK Bot", kind: "Discord bot, live", live: true,
       lines: ["Sign-ups for ArmaLK Arma 3 operations", "with slot limits, a waitlist and reminders."],
       facts: [["v" + st.version, "version"], [String(st.commands), "slash commands"], [String(st.tests), "automated tests"]],
       stack: ["Python", "discord.py", "SQLite"] }),
-    "project-zeus.svg": projectSvg({ name: "Zeus Portal", kind: "Web portal, testing with Zeus staff", live: true,
+    "tile-zeus.svg": projectSvg({ name: "Zeus Portal", kind: "Web portal, testing with Zeus staff", live: true,
       lines: ["Zeus staff plan events and confirm who", "turned up, so mission counts stay honest."],
       facts: [[date, "last update"], [String(st.commits30), "commits, 30 days"], ["Zeus", "role-only sign-in", C.yellow]],
       stack: ["Python", "aiohttp", "Discord sign-in"] }),

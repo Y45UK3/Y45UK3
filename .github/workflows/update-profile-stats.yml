@@ -41,7 +41,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add .github/assets/portfolio-activity.json .github/assets/activity.svg .github/assets/stack.svg .github/assets/project-armalk.svg .github/assets/project-zeus.svg
+          git add .github/assets/portfolio-activity.json .github/assets/activity.svg .github/assets/stack.svg .github/assets/tile-armalk.svg .github/assets/tile-zeus.svg
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No changes."
