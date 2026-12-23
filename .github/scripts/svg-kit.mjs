@@ -36,11 +36,10 @@ export function logoTile(name, x, y, size = 28) {
     (ic ? `<path transform="translate(${x + pad} ${y + pad}) scale(${k.toFixed(4)})" fill="${lum > 170 ? C.tile : "#fff"}" d="${ic.path}"/>` : "");
 }
 
-const chips = (x, y, list) => list.map(s => { const w = 20 + s.length * 7.6, r = `<rect x="${x}" y="${y}" width="${w.toFixed(0)}" height="26" rx="13" fill="none" stroke="${C.bar}"/>` + t((x + w / 2).toFixed(1), y + 17.5, s, "b5", 13, C.text, ' text-anchor="middle"'); x += w + 8; return r; }).join("");
 const fact = (x, y, value, name, color = C.ink, anchor = "start") => { const a = ` text-anchor="${anchor}"`; return t(x, y, value, "d7", 24, color, a) + t(x, y + 20, name, "b", 13, C.muted, a); };
 
 // One project. Facts are real numbers from the repo; repo stats are refreshed by the workflow.
-export function projectSvg({ name, kind, lines, facts, stack, live = false }) {
+export function projectSvg({ name, kind, lines, facts, live = false }) {
   const h = 236;
   return tile({ h, label: `${name}: ${kind}. ${lines.join(" ")} ${facts.map(f => f[0] + " " + f[1]).join(", ")}.`,
     css: ".p{animation:p 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}@keyframes p{to{transform:scale(2.4);opacity:0}}@media (prefers-reduced-motion:reduce){.p{animation:none;opacity:0}}",
@@ -87,15 +86,15 @@ ${list}` });
 
 // Facts about the bot repo, used by both project tiles.
 export function projectTiles(st) {
-  const date = new Date(st.lastCommit).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Asia/Colombo" });
+  const date = st.lastCommit && new Date(st.lastCommit).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Asia/Colombo" });
   return {
     "card-armalk.svg": projectSvg({ name: "ArmaLK Bot", kind: "Discord bot, live", live: true,
       lines: ["Sign-ups for ArmaLK Arma 3 operations", "with slot limits, a waitlist and reminders."],
-      facts: [["v" + st.version, "version"], [String(st.commands), "slash commands"], [String(st.tests), "automated tests"]],
-      stack: ["Python", "discord.py", "SQLite"] }),
-    "card-zeus.svg": projectSvg({ name: "Zeus Portal", kind: "Web portal, testing with Zeus staff", live: true,
+      facts: [["v" + st.version, "version"], [String(st.commands), "slash commands"], [String(st.tests), "automated tests"]] }),
+    "zeus-portal.svg": projectSvg({ name: "Zeus Portal", kind: "Web portal, testing with Zeus staff", live: true,
       lines: ["Zeus staff plan events and confirm who", "turned up, so mission counts stay honest."],
-      facts: [[date, "last update"], [String(st.commits30), "commits, 30 days"], ["Zeus", "role-only sign-in", C.yellow]],
-      stack: ["Python", "aiohttp", "Discord sign-in"] }),
+      // Dated facts only when the workflow has live data; a committed snapshot must not go stale.
+      facts: st.lastCommit ? [[date, "last update"], [String(st.commits30), "commits, 30 days"], ["Zeus", "role-only sign-in", C.yellow]]
+        : [["Discord", "sign-in"], ["Live", "for Zeus staff"], ["Zeus", "role-only access", C.yellow]] }),
   };
 }

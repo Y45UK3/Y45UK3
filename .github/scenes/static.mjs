@@ -14,7 +14,7 @@ link("link-linkedin.svg", "LinkedIn", "Thumula Kulajitha", square("#0A66C2", (x,
 link("link-discord.svg", "Discord", "y45uk3", (x, y) => logoTile("Discord", x, y, 36));
 
 // Snapshot of PROJECT-ARMALK-BOT on 2026-12-23: README lists 11 slash commands, tests/ has 62 tests.
-for (const [f, svg] of Object.entries(projectTiles({ version: "1.0.0", lastCommit: "2026-12-22T13:46:00Z", commits30: 44, commands: 11, tests: 62 }))) fs.writeFileSync(out(f), svg);
+for (const [f, svg] of Object.entries(projectTiles({ version: "1.0.0", commands: 11, tests: 62 }))) fs.writeFileSync(out(f), svg);
 
 // Same size as the Discord card at 396px wide, so the two sit side by side.
 fs.writeFileSync(out("offtrack.svg"), tile({ h: 88, label: "Off track: PUBG Mobile, and building Arma 3 missions for the ArmaLK community.",
