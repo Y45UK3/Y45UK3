@@ -61,3 +61,7 @@
 ## 2026-12-23 — project fact row alignment
 
 - The three facts on each project tile now line up with the divider above them: the first sits on the left edge, the second in the centre, the third on the right edge. Before, they sat at fixed steps and stopped short of the right edge. Image URLs moved to `?v=5`.
+
+## 2026-12-23 — cache fix
+
+- Renamed the project tile files to `tile-armalk.svg` / `tile-zeus.svg`. GitHub image servers seemed to ignore the `?v=` tag and kept serving the old tiles; a new file name cannot match an old saved copy.
