@@ -41,12 +41,13 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add .github/assets/portfolio-activity.json .github/assets/activity.svg .github/assets/stack.svg .github/assets/card-armalk.svg .github/assets/card-zeus.svg
+          git add .github/assets/portfolio-activity.json .github/assets/activity.svg .github/assets/stack.svg .github/assets/card-armalk.svg .github/assets/zeus-portal.svg
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No changes."
           else
             git commit -m "chore: refresh portfolio activity data [skip ci]"
+            git pull --rebase origin main
             git push
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi

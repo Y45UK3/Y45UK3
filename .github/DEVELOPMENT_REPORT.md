@@ -69,3 +69,11 @@
 ## 2026-12-23 — project tile spacing
 
 - Even padding in the project tiles: the fact labels no longer sit tight to the bottom edge. Divider at 150, facts at 190, height 236. Files renamed to `card-armalk.svg` / `card-zeus.svg` to get past the image cache.
+
+## 2026-12-23 — audit fixes
+
+- Without the PROFILE_TOKEN secret the Zeus card no longer shows dated facts (last update, 30-day commits), which would go stale. It shows Discord sign-in / Live for Zeus staff / Zeus role-only access. With the token the workflow draws the live dated facts. File renamed to `zeus-portal.svg` to get past the image cache.
+- The workflow runs `git pull --rebase` before pushing, so a merge during a run no longer fails it.
+- Project tiles are kept unchanged if the version, command count or test count can't be read (no more fake "v1.0.0" or "0 commands").
+- `header.py` uses repo-relative paths. Fonts come from `.github/scenes/package.json` (`npm install` in that folder).
+- Removed dead chip code and the `?v=5` query tags, which GitHub ignored.

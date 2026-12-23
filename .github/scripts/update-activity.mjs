@@ -208,11 +208,13 @@ if (process.env.PROFILE_TOKEN) {
       if (batch.length < 100) break;
     }
     const meta = await gh(bot + "/contents/pyproject.toml");
-    const version = Buffer.from(meta.content, "base64").toString().match(/^version\s*=\s*"([^"]+)"/m)?.[1] || "1.0.0";
+    const version = Buffer.from(meta.content, "base64").toString().match(/^version\s*=\s*"([^"]+)"/m)?.[1];
     const raw = async f => Buffer.from((await gh(bot + "/contents/" + f)).content, "base64").toString();
     const commands = new Set((await raw("README.md")).match(/`\/[a-z-]+/g) || []).size;
     let tests = 0;
     for (const f of await gh(bot + "/contents/tests")) if (f.name.endsWith(".py")) tests += ((await raw(f.path)).match(/^\s*(async )?def test_/gm) || []).length;
+    // A failed read must not put a wrong number on the profile: keep the committed tiles instead.
+    if (!version || !commands || !tests) throw new Error(`incomplete data (version ${version}, commands ${commands}, tests ${tests})`);
     const tiles = projectTiles({ version, lastCommit: latest.commit.committer.date, commits30, commands, tests });
     for (const [f, svg] of Object.entries(tiles)) fs.writeFileSync(path.join(outDir, f), svg);
   } catch (error) {

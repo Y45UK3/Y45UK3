@@ -1,11 +1,13 @@
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
-import uharfbuzz as hb, sys
+import uharfbuzz as hb, sys, tempfile
+from pathlib import Path
+HERE=Path(__file__).resolve().parent
 MOB=len(sys.argv)>1
-F='/home/claude/scene/node_modules/@fontsource/'
+F=str(HERE/'node_modules/@fontsource')+'/'  # run `npm install` in .github/scenes first
 def font(p):
-    o='/tmp/'+p.split('/')[-1]+'.ttf'; f=TTFont(p); f.flavor=None; f.save(o); f=TTFont(o)
+    o=tempfile.gettempdir()+'/'+p.split('/')[-1]+'.ttf'; f=TTFont(p); f.flavor=None; f.save(o); f=TTFont(o)
     return f,hb.Font(hb.Face(hb.Blob.from_file_path(o)))
 def mk(p):
     f,h=font(p); gs=f.getGlyphSet(); order=f.getGlyphOrder(); upm=f['head'].unitsPerEm
@@ -51,4 +53,4 @@ svg=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 0 {W+8} {H}" width="
 <path fill="#DCE4FF" d="{full}"/>
 <path fill="#9FB0DE" d="{t1}{t2}"/>
 </svg>'''
-open('/home/claude/y45uk3/.github/assets/'+('hero-phone.svg' if MOB else 'hero.svg'),'w').write(svg); print(len(svg)//1024,'KB')
+open(HERE.parent/'assets'/(('hero-phone.svg' if MOB else 'hero.svg')),'w').write(svg); print(len(svg)//1024,'KB')

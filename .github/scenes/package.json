@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "description": "Fonts for header.py and static.mjs. Run npm install here before rebuilding the hero.",
+  "dependencies": {
+    "@fontsource/chakra-petch": "^5.3.1",
+    "@fontsource/inter": "^5.3.2"
+  }
+}
